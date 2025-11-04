@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Script Teleprompter</title>
+    <link rel="stylesheet" href="teleprompter.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Edit Mode -->
+        <div id="editMode" class="mode active">
+            <div class="header">
+                <h1>YouTube Script Teleprompter</h1>
+                <p class="subtitle">Paste your script below and click "Start Teleprompter"</p>
+            </div>
+
+            <div class="editor-container">
+                <textarea id="scriptInput" placeholder="Paste your YouTube script here...
+
+Example:
+Hey everyone! Welcome back to my channel.
+Today we're going to talk about..."></textarea>
+
+                <div class="controls-panel">
+                    <button id="startBtn" class="btn btn-primary">Start Teleprompter</button>
+                    <button id="clearBtn" class="btn btn-secondary">Clear</button>
+
+                    <div class="settings">
+                        <div class="setting-group">
+                            <label for="fontSize">Font Size:</label>
+                            <input type="range" id="fontSize" min="24" max="72" value="48" step="4">
+                            <span id="fontSizeValue">48px</span>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="speed">Scroll Speed:</label>
+                            <input type="range" id="speed" min="1" max="10" value="3" step="1">
+                            <span id="speedValue">3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teleprompter Mode -->
+        <div id="teleprompterMode" class="mode">
+            <div id="teleprompterDisplay">
+                <div id="scriptContent"></div>
+            </div>
+
+            <div id="teleprompterControls">
+                <button id="playPauseBtn" class="control-btn">
+                    <span id="playIcon">▶</span>
+                    <span id="pauseIcon" style="display: none;">⏸</span>
+                </button>
+                <button id="stopBtn" class="control-btn">⏹</button>
+                <button id="restartBtn" class="control-btn">↻</button>
+
+                <div class="control-info">
+                    <span>Speed: <span id="currentSpeed">3</span></span>
+                    <span>|</span>
+                    <span>Font: <span id="currentFontSize">48px</span></span>
+                </div>
+
+                <div class="speed-controls">
+                    <button id="speedDown" class="control-btn small">-</button>
+                    <button id="speedUp" class="control-btn small">+</button>
+                </div>
+
+                <button id="exitBtn" class="control-btn exit">Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="teleprompter.js"></script>
+</body>
+</html>
