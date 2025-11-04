@@ -1,0 +1,291 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+}
+
+/* Mode containers */
+.mode {
+    display: none;
+    width: 100%;
+    height: 100vh;
+}
+
+.mode.active {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Edit Mode Styles */
+#editMode {
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.editor-container {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 900px;
+    width: 100%;
+}
+
+#scriptInput {
+    width: 100%;
+    height: 300px;
+    padding: 20px;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    resize: vertical;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    transition: border-color 0.3s;
+}
+
+#scriptInput:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.controls-panel {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #d0d0d0;
+}
+
+.settings {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.setting-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.setting-group label {
+    font-weight: 600;
+    margin-right: 15px;
+    min-width: 100px;
+    color: #333;
+}
+
+.setting-group input[type="range"] {
+    flex: 1;
+    margin-right: 15px;
+}
+
+.setting-group span {
+    min-width: 60px;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* Teleprompter Mode Styles */
+#teleprompterMode {
+    background: #000;
+    position: relative;
+}
+
+#teleprompterDisplay {
+    width: 100%;
+    height: calc(100vh - 80px);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+#scriptContent {
+    color: #fff;
+    text-align: center;
+    max-width: 900px;
+    line-height: 1.8;
+    font-family: Arial, sans-serif;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    position: relative;
+    transform: translateY(40vh);
+}
+
+/* Add a reading guide line */
+#teleprompterDisplay::before {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(102, 126, 234, 0.5);
+    z-index: 10;
+}
+
+#teleprompterControls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(20, 20, 20, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 0 20px;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn {
+    background: rgba(102, 126, 234, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: rgba(102, 126, 234, 1);
+    transform: scale(1.1);
+}
+
+.control-btn.small {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.control-btn.exit {
+    background: rgba(220, 53, 69, 0.8);
+    border-radius: 8px;
+    width: auto;
+    padding: 0 20px;
+}
+
+.control-btn.exit:hover {
+    background: rgba(220, 53, 69, 1);
+}
+
+.control-info {
+    display: flex;
+    gap: 15px;
+    color: white;
+    font-size: 14px;
+    margin: 0 20px;
+}
+
+.control-info span {
+    font-weight: 600;
+}
+
+.speed-controls {
+    display: flex;
+    gap: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .editor-container {
+        padding: 20px;
+    }
+
+    #scriptInput {
+        height: 250px;
+    }
+
+    .setting-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .setting-group label {
+        margin-bottom: 5px;
+    }
+
+    #teleprompterControls {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+    }
+
+    .control-info {
+        width: 100%;
+        justify-content: center;
+        margin: 5px 0;
+    }
+}
